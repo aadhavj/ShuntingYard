@@ -5,10 +5,11 @@
 using namespace std;
 
 //Node constructor
-Node::Node(int inputValue){
+Node::Node(char inputValue){
 	value = inputValue;
 	left = nullptr;
-	right = nullptr;	
+	right = nullptr;
+	next = nullptr;	
 }
 //Node destructor
 Node::~Node(){}
@@ -19,7 +20,7 @@ int Node::getValue(){
 }
 
 //Set value
-void Node::setValue(int newVal){
+void Node::setValue(char newVal){
 	value = newVal;
 }
 //Get left node
@@ -38,4 +39,11 @@ Node* Node::getRight(){
 void Node::setRight(Node* newRight){
 	right = newRight;
 }
-
+//Set next
+void Node::setNext(Node* newNode){
+	next = newNode;
+}
+//Get next
+Node* Node::getNext(){
+	return next;
+}

@@ -10,19 +10,22 @@ using namespace std;
 class Node{
 	//public constructor, destructor, and functions
 	public:
-		Node(int);
+		Node(char);
 		~Node();
 		int getValue();
-		void setValue(int);
+		void setValue(char);
 		void setLeft(Node*);
 		void setRight(Node*);
+		void setNext(Node*);
 		Node* getLeft();
 		Node* getRight();
+		Node* getNext();
 	//private variables
 	private:
-		int value;
+		char value;
 		Node* left;
 		Node* right;
+		Node* next;
 };
 //end of header guard
 #endif
