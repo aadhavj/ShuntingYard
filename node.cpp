@@ -15,7 +15,7 @@ Node::Node(char inputValue){
 Node::~Node(){}
 
 //Get value
-int Node::getValue(){
+char Node::getValue(){
 	return value;
 }
 

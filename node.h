@@ -12,7 +12,7 @@ class Node{
 	public:
 		Node(char);
 		~Node();
-		int getValue();
+		char getValue();
 		void setValue(char);
 		void setLeft(Node*);
 		void setRight(Node*);
