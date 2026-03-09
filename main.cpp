@@ -6,6 +6,8 @@
 using namespace std;
 
 void infixMe(Node* current);
+void prefixMe(Node* current);
+void postfixMe(Node* current);
 struct Quene {
 	Node* head = nullptr;
 
@@ -183,6 +185,12 @@ int main(){
 	if (expressionType == "infix"){
 		infixMe(root);
 	}
+	else if (expressionType == "prefix"){
+		prefixMe(root);
+	}
+	else{
+		postfixMe(root);
+	}
 
 	return 0;
 }
@@ -205,5 +213,44 @@ void infixMe(Node* current){
 		cout << right->getValue();
 	}
 	cout << ")";
-
 }
+
+void prefixMe(Node* current){
+	Node* left = current->getLeft();
+	Node* right = current->getRight();
+	
+	cout << current->getValue();
+	if (!isdigit((left->getValue()))){
+		prefixMe(left);
+	}
+	else{
+		cout << left->getValue();
+	}
+	if (!isdigit((right->getValue()))){
+		prefixMe(right);
+	}
+	else{
+		cout << right->getValue();
+	}
+}
+
+void postfixMe(Node* current){
+	Node* left = current->getLeft();
+	Node* right = current->getRight();
+	
+	if (!isdigit((left->getValue()))){
+		postfixMe(left);
+	}
+	else{
+		cout << left->getValue();
+	}
+	if (!isdigit((right->getValue()))){
+		postfixMe(right);
+	}
+	else{
+		cout << right->getValue();
+	}
+	cout << current->getValue();
+}
+
+
