@@ -5,6 +5,7 @@
 #include "node.h"
 using namespace std;
 
+void infixMe(Node* current);
 struct Quene {
 	Node* head = nullptr;
 
@@ -120,17 +121,18 @@ int main(){
 		inputExpression.Enquene(new Node(expression[i]));
 	}
 
+	//Shunting yard algorithm
 	Stack operators;
-	Stack finalExpression;
+	Quene finalExpression;
 
 	for (int i = 0; i < expression.length(); i++){
 		Node* current = inputExpression.Dequene();
 		if (isdigit(current->getValue())){
-			finalExpression.push(current);
+			finalExpression.Enquene(current);
 		}
 		else{
 			if (current->getValue() == ')'){
-				finalExpression.push(operators.pop());
+				finalExpression.Enquene(operators.pop());
 				operators.pop();
 			}
 			else{
@@ -139,13 +141,69 @@ int main(){
 		}
 	}
 	while (operators.peek() != 'a'){
-		cout << operators.peek();
-		finalExpression.push(operators.pop());
+		finalExpression.Enquene(operators.pop());
 	}
-	finalExpression.PrintStack();
+	finalExpression.PrintQuene();
 
-
+	//Binary tree algorithm
+	Stack treeNodes;
+	Node* current;
+	bool atEnd = false;
+	while (!atEnd){
+		current = finalExpression.Dequene();
+		if (current != nullptr){
+			if (isdigit(current->getValue())){
+				treeNodes.push(current);
+			}
+			else{
+				current->setRight(treeNodes.pop());
+				current->setLeft(treeNodes.pop());
+				treeNodes.push(current);
+			}
+		}
+		else{
+			atEnd = true;
+		}
+	}
+	Node* root = treeNodes.pop();
 	
+	//Get valid expression type
+	string expressionType;
+	bool validType = false;
+	cout << "Would you like the following expression in prefix, infix, or postfix?: ";
+	while (!validType){
+		cin >> expressionType;
+		validType = (expressionType == "prefix" or expressionType == "infix" or expressionType == "postfix");
+		if (!validType){
+			cout << "Invalid type, try again." << endl;
+		}
+	}
+
+	//Output valid expression type
+	if (expressionType == "infix"){
+		infixMe(root);
+	}
 
 	return 0;
+}
+
+void infixMe(Node* current){
+	Node* left = current->getLeft();
+	Node* right = current->getRight();
+	cout << "(";
+	if (!isdigit((left->getValue()))){
+		infixMe(left);
+	}
+	else{
+		cout << left->getValue();
+	}
+	cout << current->getValue();
+	if (!isdigit((right->getValue()))){
+		infixMe(right);
+	}
+	else{
+		cout << right->getValue();
+	}
+	cout << ")";
+
 }
