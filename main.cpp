@@ -5,9 +5,12 @@
 #include "node.h"
 using namespace std;
 
+//Function prototypes
 void infixMe(Node* current);
 void prefixMe(Node* current);
 void postfixMe(Node* current);
+
+//Quene struct
 struct Quene {
 	Node* head = nullptr;
 
@@ -46,9 +49,11 @@ struct Quene {
 	}
 };
 
+//Stack struct
 struct Stack {
 	Node* head = nullptr;
-
+	
+	//Pushes to top of stack
 	void push(Node* inputNode){
 		if (head != nullptr){
 			Node* current = head;
@@ -62,7 +67,8 @@ struct Stack {
 			head->setNext(nullptr);
 		}
 	}
-
+	
+	//Takes from top of stack and returns
 	Node* pop(){
 		if (head != nullptr){
 			Node* prev = head;
@@ -86,7 +92,8 @@ struct Stack {
 			return nullptr;
 		}
 	}
-
+	
+	//See the top element
 	char peek(){
 		if (head != nullptr){
 			Node* current = head;
@@ -96,11 +103,12 @@ struct Stack {
 			return current->getValue();
 		}
 		else{
-			return 'a'; //Idk what to put here
+			return 'a'; //return if empty
 		}
 
 	}
 
+	//show stack
 	void PrintStack() {
 		Node* current = head;
 		while (current != nullptr){
@@ -145,7 +153,6 @@ int main(){
 	while (operators.peek() != 'a'){
 		finalExpression.Enquene(operators.pop());
 	}
-	finalExpression.PrintQuene();
 
 	//Binary tree algorithm
 	Stack treeNodes;
@@ -195,6 +202,7 @@ int main(){
 	return 0;
 }
 
+//Infix recursive
 void infixMe(Node* current){
 	Node* left = current->getLeft();
 	Node* right = current->getRight();
@@ -215,6 +223,7 @@ void infixMe(Node* current){
 	cout << ")";
 }
 
+//prefix recursive
 void prefixMe(Node* current){
 	Node* left = current->getLeft();
 	Node* right = current->getRight();
@@ -234,6 +243,7 @@ void prefixMe(Node* current){
 	}
 }
 
+//postfix recursive
 void postfixMe(Node* current){
 	Node* left = current->getLeft();
 	Node* right = current->getRight();
